@@ -37,3 +37,40 @@ dev = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # import sorting
+  "UP",       # modern Python syntax
+  "B",        # bugbear (common bugs)
+  "SIM",      # simplifications
+  "ASYNC",    # async mistakes
+  "RUF",      # ruff-specific
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["analyzer"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# Some libraries have weak or missing type hints. Relax only these:
+[[tool.mypy.overrides]]
+module = ["chromadb.*", "langchain_groq.*"]
+ignore_missing_imports = true
