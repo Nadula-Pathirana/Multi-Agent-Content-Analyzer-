@@ -1,3 +1,4 @@
+from analyzer.models.agents import AgentName
 from analyzer.models.analysis import AnalysisPoint, AnalysisResult
 from analyzer.models.base import AppModel
 from analyzer.models.citations import Citation, CitationValidity
@@ -16,6 +17,7 @@ from analyzer.models.state import AnalysisRequest, AnalysisState
 
 __all__ = [
     "REPORT_SECTION_TITLES",
+    "AgentName",
     "AnalysisPoint",
     "AnalysisRequest",
     "AnalysisResult",
