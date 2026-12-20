@@ -35,10 +35,10 @@ class GroqLLMClient(LLMClient):
             if self._settings.groq_reasoning_format:
                 extra["reasoning_format"] = self._settings.groq_reasoning_format
             self._chat_models[key] = ChatGroq(
-                model=model_name,
+                model_name=model_name,
                 temperature=temperature,
-                api_key=self._settings.groq_api_key,
-                timeout=self._settings.llm_timeout_seconds,
+                groq_api_key=self._settings.groq_api_key,
+                request_timeout=self._settings.llm_timeout_seconds,
                 max_retries=0,  # we add our own retry and backoff on Day 11
                 **extra,
             )
