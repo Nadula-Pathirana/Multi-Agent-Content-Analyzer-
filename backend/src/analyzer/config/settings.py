@@ -1,7 +1,10 @@
 from functools import lru_cache
+from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from analyzer.constants import AgentName
 
 
 class Settings(BaseSettings):
@@ -18,16 +21,26 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr = SecretStr("")
     google_api_key: SecretStr = SecretStr("")
 
-    # Models (real values chosen in task 1.3)
+    # Models. model_default is used when an agent has no override.
     model_default: str = ""
     model_supervisor: str | None = None
     model_research: str | None = None
-    model_analyst: str | None = None
+    model_analyst: str | None = None  # used by both analysts
     model_critic: str | None = None
     model_writer: str | None = None
     model_judge: str | None = None
 
-    # Langfuse (optional)
+    # NEW: LLM behaviour
+    # "prompt"      = ask for JSON in the prompt only (works everywhere, our default)
+    # "json_object" = Groq JSON mode (valid JSON, but no schema check by Groq)
+    # "json_schema" = Groq structured outputs (best effort, only some models)
+    structured_mode: Literal["prompt", "json_object", "json_schema"] = "prompt"
+    llm_max_repair_attempts: int = Field(default=2, ge=0, le=5)
+    llm_timeout_seconds: float = Field(default=60.0, gt=0)
+    # Optional. Only set it if your model accepts it (some reasoning models do).
+    groq_reasoning_format: Literal["parsed", "raw", "hidden"] | None = None
+
+    # Langfuse (kept from the old plan; not used now, safe to leave)
     langfuse_enabled: bool = False
     langfuse_public_key: SecretStr = SecretStr("")
     langfuse_secret_key: SecretStr = SecretStr("")
@@ -35,6 +48,19 @@ class Settings(BaseSettings):
 
     # App
     log_level: str = "INFO"
+
+    def model_for(self, agent: str) -> str:
+        """Return the model name for an agent. Falls back to model_default."""
+        overrides: dict[str, str | None] = {
+            AgentName.SUPERVISOR: self.model_supervisor,
+            AgentName.RESEARCH: self.model_research,
+            AgentName.BENEFITS_ANALYST: self.model_analyst,
+            AgentName.RISKS_ANALYST: self.model_analyst,
+            AgentName.CRITIC: self.model_critic,
+            AgentName.WRITER: self.model_writer,
+            AgentName.JUDGE: self.model_judge,
+        }
+        return overrides.get(agent) or self.model_default
 
 
 @lru_cache
