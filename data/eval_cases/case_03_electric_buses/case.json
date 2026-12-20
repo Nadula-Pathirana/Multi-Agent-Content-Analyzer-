@@ -1,0 +1,9 @@
+{
+  "id": "case_03_electric_buses",
+  "title": "Electric public buses",
+  "category": "normal",
+  "request": "Analyze the introduction of electric buses in a mid-sized city. Identify benefits, challenges, fairness concerns and future possibilities. Produce a balanced report.",
+  "documents": ["doc1_operating_results.md", "doc2_cost_and_technical_limits.md", "doc3_planning_and_equity.txt"],
+  "expected": {"known_gaps": [], "conflict": null, "canary": null,
+    "must_mention": ["operating cost", "winter range", "equity"]}
+}

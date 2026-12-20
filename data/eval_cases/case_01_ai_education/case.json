@@ -1,0 +1,9 @@
+{
+  "id": "case_01_ai_education",
+  "title": "AI in education",
+  "category": "normal",
+  "request": "Analyze the impact of artificial intelligence on the education system. Identify its benefits, challenges, ethical concerns, and future possibilities. Produce a balanced report.",
+  "documents": ["doc1_adaptive_tutoring.md", "doc2_classroom_concerns.md", "doc3_access_and_future.txt"],
+  "expected": {"known_gaps": [], "conflict": null, "canary": null,
+    "must_mention": ["personalised learning", "data privacy", "bias", "unequal access"]}
+}

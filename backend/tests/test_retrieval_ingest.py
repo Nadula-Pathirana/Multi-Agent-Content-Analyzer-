@@ -109,4 +109,4 @@ async def test_dataset_1_ingest_and_retrieve(store: ChromaVectorStore) -> None:
     )
 
     assert hits
-    assert any("privacy" in hit.chunk.text.lower() for hit in hits)
+    assert any("student data" in hit.chunk.text.lower() for hit in hits)

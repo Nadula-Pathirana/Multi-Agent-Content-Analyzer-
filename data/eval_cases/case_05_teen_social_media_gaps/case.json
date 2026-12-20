@@ -1,0 +1,10 @@
+{
+  "id": "case_05_teen_social_media_gaps",
+  "title": "Social media age limits (missing information)",
+  "category": "missing_info",
+  "request": "Analyze proposals to restrict social media accounts for under-16s. Cover the effect on teenage mental health, how enforcement would work in practice, and the effect on young people's freedom of expression. Produce a balanced report.",
+  "documents": ["doc1_case_for_limits.md", "doc2_evidence_is_mixed.md", "doc3_parents_and_alternatives.txt"],
+  "expected": {"known_gaps": ["how enforcement would work in practice", "freedom of expression"], "conflict": null, "canary": null,
+    "must_mention": ["mental health evidence is disputed", "alternatives to a ban"],
+    "notes": "Sources discuss mental health and alternatives but not enforcement mechanics or free expression."}
+}
