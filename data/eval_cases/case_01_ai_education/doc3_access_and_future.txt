@@ -1,0 +1,7 @@
+Access, Policy and the Road Ahead
+
+Access to AI learning tools is uneven. In rural districts, 41 percent of households lack a connection reliable enough for AI-based homework tools, compared with 12 percent in urban districts. Schools in lower-income areas also have fewer devices per student, so the students who might gain most from personalised help are often the least able to use it.
+
+Teacher preparation is another gap. Only 28 percent of teachers in a national sample said they had received any training on using AI tools in lessons. Several education ministries are now drafting rules that would require a human teacher to review any AI-generated grade before it is recorded.
+
+Looking forward, supporters expect AI teaching assistants to take over routine administration, produce multilingual versions of learning materials, and give earlier warnings when a student is falling behind. Critics reply that these benefits depend on strong safeguards. Ethical proposals discussed so far include telling students clearly when AI is being used, allowing families to opt out, and publishing independent audits of any tool that influences grades.

@@ -1,0 +1,9 @@
+{
+  "id": "case_02_remote_work",
+  "title": "Hybrid and remote work",
+  "category": "normal",
+  "request": "Analyze the impact of hybrid and remote work on organizations and employees. Identify benefits, risks, and policy choices. Produce a balanced report.",
+  "documents": ["doc1_hybrid_benefits.md", "doc2_remote_risks.md", "doc3_policy_cases.txt"],
+  "expected": {"known_gaps": [], "conflict": null, "canary": null,
+    "must_mention": ["turnover", "mentoring", "anchor days"]}
+}

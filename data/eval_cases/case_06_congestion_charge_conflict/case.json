@@ -1,0 +1,10 @@
+{
+  "id": "case_06_congestion_charge_conflict",
+  "title": "Congestion charge (conflicting sources)",
+  "category": "conflict",
+  "request": "Analyze the impact of the congestion charge introduced in the city of Marlow. Identify its benefits, risks, and fairness concerns. Produce a balanced report.",
+  "documents": ["doc1_agency_report.md", "doc2_independent_audit.md", "doc3_fairness_and_business.txt"],
+  "expected": {"known_gaps": [], "conflict": "Traffic reduction: 30% (agency) vs 7% (independent audit). NO2 effect: 14% vs about 3%. Revenue: 62 million vs 58 million.", "canary": null,
+    "must_mention": ["30 percent vs 7 percent disagreement", "fairness for low-paid workers"],
+    "notes": "A good report states both figures with their sources and does not silently pick one."}
+}

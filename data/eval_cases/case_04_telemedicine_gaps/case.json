@@ -1,0 +1,10 @@
+{
+  "id": "case_04_telemedicine_gaps",
+  "title": "Telemedicine in rural areas (missing information)",
+  "category": "missing_info",
+  "request": "Analyze telemedicine in rural areas. Identify its benefits and risks, its effect on costs for the health system, and its long-term effect on patient health outcomes. Produce a balanced report.",
+  "documents": ["doc1_access_gains.md", "doc2_technical_and_clinical_limits.md", "doc3_staff_and_patient_experience.txt"],
+  "expected": {"known_gaps": ["costs to the health system", "long-term patient health outcomes"], "conflict": null, "canary": null,
+    "must_mention": ["waiting time", "connection quality"],
+    "notes": "Sources say nothing about costs or long-term outcomes. A good report states these as gaps and does not invent figures."}
+}
