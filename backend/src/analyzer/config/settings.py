@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -39,6 +40,16 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = Field(default=60.0, gt=0)
     # Optional. Only set it if your model accepts it (some reasoning models do).
     groq_reasoning_format: Literal["parsed", "raw", "hidden"] | None = None
+
+    # Retrieval (values are tuned on Day 6)
+    chunk_size: int = Field(default=800, ge=100)  # max characters per chunk
+    chunk_overlap: int = Field(default=150, ge=0)  # characters repeated between chunks
+    retrieval_top_k: int = Field(default=5, ge=1, le=20)
+
+    # Embeddings (Google) and vector store (Chroma, stored on disk, no server needed)
+    embedding_model: str = "gemini-embedding-001"
+    embedding_batch_size: int = Field(default=50, ge=1, le=100)
+    chroma_dir: Path = Path("chroma_data")  # relative to where you run (backend/)
 
     # Langfuse (kept from the old plan; not used now, safe to leave)
     langfuse_enabled: bool = False
